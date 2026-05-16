@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turlututu 2027 - Organisation</title>
+  <style>
+    :root {
+      --bg: #6d5ce0;
+      --panel: #fffaf0;
+      --ink: #221f36;
+      --muted: #665f7c;
+      --line: #e3d4aa;
+      --accent: #e4aa05;
+      --accent-2: #7957df;
+      --accent-3: #5cb6da;
+      --soft: #fff4cc;
+      --danger: #b42318;
+      --done: #166534;
+      --shadow: 0 16px 42px rgba(38, 26, 92, .18);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(107, 190, 220, .62), transparent 34rem),
+        linear-gradient(135deg, #6a4fe0 0%, #74b9dc 48%, #7655e0 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: .68rem .9rem;
+      cursor: pointer;
+      background: linear-gradient(180deg, #f0bd1f, #d99a00);
+      color: #2a2053;
+      font-weight: 700;
+      box-shadow: 0 4px 0 rgba(98, 65, 0, .22);
+    }
+
+    button.secondary {
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    button.danger { background: var(--danger); }
+    button.ok { background: var(--done); }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .app {
+      width: min(1240px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: stretch;
+      padding: 0 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 235, 177, .58);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      background: #6d5ce0;
+    }
+
+    .hero img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: relative;
+      padding: 18px 24px 20px;
+      background: linear-gradient(90deg, rgba(36, 27, 91, .95), rgba(88, 62, 180, .92));
+      color: #fff8e8;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      line-height: .95;
+      letter-spacing: 0;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+    }
+
+    .brand p {
+      margin: 12px 0 0;
+      max-width: 820px;
+      color: #fff2c7;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .login {
+      background: rgba(255, 250, 240, .92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 235, 177, .8);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      min-width: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+    }
+
+    .login-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .admin-code {
+      margin-top: 12px;
+    }
+
+    .role {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .role strong { color: var(--ink); }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr auto;
+      gap: 10px;
+      margin: 12px 0 20px;
+      background: rgba(255, 250, 240, .9);
+      border: 1px solid rgba(255, 235, 177, .72);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-size: .78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    input, select, textarea {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .72rem .78rem;
+      background: var(--panel);
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sidebar, .main-panel, .modal-panel {
+      background: rgba(255, 250, 240, .94);
+      border: 1px solid rgba(255, 235, 177, .75);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      overflow: hidden;
+    }
+
+    .phase {
+      width: 100%;
+      display: block;
+      text-align: left;
+      border-radius: 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 14px;
+    }
+
+    .phase.active {
+      background: var(--soft);
+      box-shadow: inset 5px 0 0 var(--accent);
+    }
+
+    .phase span {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric {
+      background: linear-gradient(135deg, #fff5d1, #f4e2ad);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 78px;
+      border: 1px solid #ead186;
+    }
+
+    .metric b {
+      display: block;
+      font-size: 1.55rem;
+      color: #7454df;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .main-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      background: linear-gradient(90deg, rgba(228, 170, 5, .12), rgba(92, 182, 218, .14));
+    }
+
+    .main-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .main-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .tasks {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .task {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 8px 18px rgba(68, 49, 123, .08);
+    }
+
+    .task-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .task h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.32;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: .28rem .55rem;
+      background: #f4e7b8;
+      color: #4d4439;
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.todo { background: #f2e8d8; }
+    .pill.progress { background: #dbeafe; color: #1d4ed8; }
+    .pill.done { background: #dcfce7; color: #166534; }
+    .pill.urgent { background: #fee2e2; color: #991b1b; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .comments {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .comment {
+      background: #f8edd0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: #3c352d;
+    }
+
+    .comment small {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .comment-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .comment-form input { width: 100%; }
+
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 31, 54, .6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-panel {
+      width: min(680px, 100%);
+      padding: 18px;
+    }
+
+    .modal-panel h2 { margin: 0 0 14px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid .wide { grid-column: 1 / -1; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      header, .grid, .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .hero img {
+        min-height: 0;
+      }
+
+      .hero-overlay {
+        padding: 18px 20px 20px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app { width: min(100% - 18px, 1240px); }
+      .login-row, .summary, .form-grid, .task-top, .comment-form {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .hero img {
+        min-height: 0;
+      }
+
+      .hero img {
+        object-position: center;
+      }
+
+      .actions {
+        justify-content: stretch;
+      }
+
+      .actions button, .comment-form button, .main-head button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <section class="hero brand">
+        <img src="bandeau-chapeaux-pointus-2026.png" alt="Bandeau Les Chapeaux Pointus">
+        <div class="hero-overlay">
+          <h1>Turlututu 2027</h1>
+          <p>Organisation de la convention de jonglerie et d'acro yoga : phases, pôles, validations membres et commentaires.</p>
+        </div>
+      </section>
+
+      <section class="login" aria-label="Accès">
+        <div class="role">
+          <span>Connecté en <strong id="roleLabel">membre</strong></span>
+          <span id="rightsLabel">lecture, validation, commentaires</span>
+        </div>
+        <div class="field admin-code">
+          <label for="adminCode">Code admin</label>
+          <input id="adminCode" type="password" autocomplete="off" placeholder="Code administrateur">
+        </div>
+        <div class="login-row">
+          <button id="memberBtn" class="secondary">Espace membre</button>
+          <button id="adminBtn">Accès admin</button>
+        </div>
+      </section>
+    </header>
+
+    <section class="toolbar" aria-label="Filtres">
+      <div class="field">
+        <label for="search">Recherche</label>
+        <input id="search" type="search" placeholder="Lieu, buvette, artistes, sécurité...">
+      </div>
+      <div class="field">
+        <label for="poleFilter">Pôle</label>
+        <select id="poleFilter"></select>
+      </div>
+      <div class="field">
+        <label for="statusFilter">Statut</label>
+        <select id="statusFilter">
+          <option value="all">Tous les statuts</option>
+          <option value="todo">À faire</option>
+          <option value="progress">En cours</option>
+          <option value="done">Validée</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button id="resetBtn" class="ghost">Réinitialiser les données</button>
+      </div>
+    </section>
+
+    <main class="grid">
+      <nav class="sidebar" id="phaseNav" aria-label="Phases"></nav>
+
+      <section class="main-panel">
+        <div class="summary" id="summary"></div>
+        <div class="main-head">
+          <div>
+            <h2 id="phaseTitle"></h2>
+            <p id="phaseRange"></p>
+          </div>
+          <button id="addTaskBtn">Ajouter une tâche</button>
+        </div>
+        <div class="tasks" id="tasks"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal-panel" id="taskForm">
+      <h2 id="modalTitle">Nouvelle tâche</h2>
+      <input id="taskId" type="hidden">
+      <div class="form-grid">
+        <div class="field wide">
+          <label for="taskTitle">Tâche</label>
+          <textarea id="taskTitle" required></textarea>
+        </div>
+        <div class="field">
+          <label for="taskPhase">Phase</label>
+          <select id="taskPhase" required></select>
+        </div>
+        <div class="field">
+          <label for="taskPole">Pôle</label>
+          <select id="taskPole" required></select>
+        </div>
+        <div class="field">
+          <label for="taskOwner">Référent</label>
+          <input id="taskOwner" placeholder="À nommer">
+        </div>
+        <div class="field">
+          <label for="taskStatus">Statut</label>
+          <select id="taskStatus">
+            <option value="todo">À faire</option>
+            <option value="progress">En cours</option>
+            <option value="done">Validée</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taskPriority">Priorité</label>
+          <select id="taskPriority">
+            <option value="normal">Normale</option>
+            <option value="urgent">Urgente</option>
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="taskNotes">Notes admin</label>
+          <textarea id="taskNotes" placeholder="Contact, décision, lien Drive, matériel à prévoir..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelTaskBtn" class="secondary">Annuler</button>
+        <button type="submit">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "turlututu-2027-app-v1";
+    const ADMIN_CODE = "Lututu27";
+
+    const phases = [
+      { id: "phase-1", name: "Préparation et faisabilité", range: "Mai - juillet 2026" },
+      { id: "phase-2", name: "Validation du projet", range: "Août - octobre 2026" },
+      { id: "phase-3", name: "Construction de l'événement", range: "Novembre 2026 - février 2027" },
+      { id: "phase-4", name: "Finalisation", range: "Mars - mai/juin 2027" },
+      { id: "phase-5", name: "Semaine de l'événement", range: "J-7 - jour J" },
+      { id: "phase-6", name: "Après événement", range: "Semaine suivante" }
+    ];
+
+    const poles = [
+      "Bureau", "Lieu", "Administration", "Technique", "Programmation",
+      "Communication", "Logistique", "Bénévoles", "Finances", "Sécurité",
+      "Participants", "Terrain"
+    ];
+
+    const seedTasks = [
+      ["phase-1", "Bureau", "Définir le format exact de la convention ou du festival, et décider s'il y a un thème.", "urgent"],
+      ["phase-1", "Bureau", "Définir la jauge estimée : 100, 250 ou 400 personnes.", "urgent"],
+      ["phase-1", "Bureau", "Nommer un référent par pôle : administration, technique, bénévoles, sécurité, programmation, communication, restauration.", "urgent"],
+      ["phase-1", "Lieu", "Lister les communes et équipements compatibles : La Motte Servolex, Barberaz, La Ravoire, Saint-Alban-Leysse, Cognin, Novalaise, Le Bourget-du-Lac.", "normal"],
+      ["phase-1", "Lieu", "Envoyer les mails aux mairies, puis relancer par téléphone.", "normal"],
+      ["phase-1", "Lieu", "Vérifier couchage, douches, parking, zone feu, accessibilité et nuisances sonores.", "urgent"],
+      ["phase-1", "Finances", "Faire un premier budget prévisionnel à partir du prévisionnel et des chiffres 2025.", "normal"],
+      ["phase-1", "Finances", "Définir les prix des entrées et pass : enfant, week-end, gala, journée.", "normal"],
+      ["phase-1", "Bureau", "Créer le dossier partagé et le tableau de suivi des tâches.", "normal"],
+      ["phase-2", "Lieu", "Choisir le lieu définitif et obtenir un accord écrit de la mairie ou du gestionnaire.", "urgent"],
+      ["phase-2", "Administration", "Vérifier assurance, convention d'occupation, réglementation ERP, SACEM et autorisation de couchage collectif.", "urgent"],
+      ["phase-2", "Technique", "Faire un plan du site et identifier les besoins son, lumière, tapis, extincteurs, barrières et fléchage.", "normal"],
+      ["phase-2", "Programmation", "Contacter les premiers artistes et organiser un tableur de suivi partagé.", "normal"],
+      ["phase-2", "Programmation", "Prévoir scène ouverte, ateliers, initiations et besoins de régie.", "normal"],
+      ["phase-3", "Communication", "Créer l'identité visuelle : réseaux, flyers, affiches.", "normal"],
+      ["phase-3", "Communication", "Créer l'événement Facebook, le site ou la page HelloAsso.", "normal"],
+      ["phase-3", "Logistique", "Prévoir les zones accueil, dortoir, food, scène, entraînement et feu.", "normal"],
+      ["phase-3", "Logistique", "Prévoir ménage, déchets, eau, papier, sacs poubelle, rubalise, rallonges, scotch et petit outillage.", "normal"],
+      ["phase-3", "Bénévoles", "Ouvrir le recrutement des bénévoles et définir les équipes accueil, nuit, technique, buvette, sécurité, nettoyage et cuisine.", "normal"],
+      ["phase-3", "Finances", "Chercher sponsors locaux, prêts matériels, puis lancer les préventes.", "normal"],
+      ["phase-4", "Technique", "Valider la fiche technique spectacle avec les artistes et le responsable du pôle.", "normal"],
+      ["phase-4", "Technique", "Faire le planning montage/démontage et tester le matériel disponible.", "normal"],
+      ["phase-4", "Sécurité", "Faire le briefing risques/incendie, prévoir trousse secours, référents sécurité et gestion alcool/nuisances.", "urgent"],
+      ["phase-4", "Communication", "Diffuser les affiches, publier régulièrement, contacter la presse locale et publier le planning définitif.", "normal"],
+      ["phase-4", "Participants", "Ouvrir les inscriptions définitives, envoyer les infos pratiques et préparer l'accueil.", "normal"],
+      ["phase-5", "Terrain", "Tracer les espaces, installer la signalétique, préparer couchages, douches et sanitaires.", "normal"],
+      ["phase-5", "Technique", "Monter la scène, tester son/lumière, installer l'espace feu et vérifier la sécurité électrique/incendie.", "urgent"],
+      ["phase-5", "Bénévoles", "Faire la réunion bénévoles, distribuer plannings, badges, bracelets et tickets repas/boisson.", "normal"],
+      ["phase-5", "Administration", "Imprimer listes participants, contacts urgence, plans, feuilles caisse, comptabilité bar et autorisations.", "normal"],
+      ["phase-6", "Logistique", "Organiser le nettoyage complet et le retour du matériel.", "normal"],
+      ["phase-6", "Finances", "Faire comptabilité finale, bilan financier et paiements prestataires.", "normal"],
+      ["phase-6", "Communication", "Publier photos/vidéos, faire compte-rendu mairie/partenaires/team et préparer l'édition suivante.", "normal"]
+    ].map((item, index) => ({
+      id: crypto.randomUUID ? crypto.randomUUID() : `task-${index}`,
+      phase: item[0],
+      pole: item[1],
+      title: item[2],
+      priority: item[3],
+      owner: "",
+      status: "todo",
+      notes: "",
+      comments: []
+    }));
+
+    let state = loadState();
+    let currentPhase = phases[0].id;
+    let currentRole = "member";
+
+    const phaseNav = document.querySelector("#phaseNav");
+    const tasksEl = document.querySelector("#tasks");
+    const summaryEl = document.querySelector("#summary");
+    const roleLabel = document.querySelector("#roleLabel");
+    const rightsLabel = document.querySelector("#rightsLabel");
+    const addTaskBtn = document.querySelector("#addTaskBtn");
+    const resetBtn = document.querySelector("#resetBtn");
+    const phaseTitle = document.querySelector("#phaseTitle");
+    const phaseRange = document.querySelector("#phaseRange");
+    const modal = document.querySelector("#taskModal");
+    const form = document.querySelector("#taskForm");
+
+    function loadState() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) return { tasks: seedTasks };
+      try {
+        const parsed = JSON.parse(stored);
+        return parsed.tasks ? parsed : { tasks: seedTasks };
+      } catch {
+        return { tasks: seedTasks };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function statusLabel(status) {
+      return { todo: "À faire", progress: "En cours", done: "Validée" }[status] || status;
+    }
+
+    function render() {
+      renderRole();
+      renderFilters();
+      renderPhases();
+      renderSummary();
+      renderTasks();
+      addTaskBtn.classList.toggle("hidden", currentRole !== "admin");
+      resetBtn.classList.toggle("hidden", currentRole !== "admin");
+    }
+
+    function renderRole() {
+      roleLabel.textContent = currentRole === "admin" ? "administrateur" : "membre";
+      rightsLabel.textContent = currentRole === "admin"
+        ? "création, modification, suppression"
+        : "lecture, validation, commentaires";
+    }
+
+    function renderFilters() {
+      const poleFilter = document.querySelector("#poleFilter");
+      if (!poleFilter.dataset.ready) {
+        poleFilter.innerHTML = `<option value="all">Tous les pôles</option>` + poles.map(p => `<option>${p}</option>`).join("");
+        document.querySelector("#taskPhase").innerHTML = phases.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+        document.querySelector("#taskPole").innerHTML = poles.map(p => `<option>${p}</option>`).join("");
+        poleFilter.dataset.ready = "true";
+      }
+    }
+
+    function renderPhases() {
+      phaseNav.innerHTML = phases.map(phase => {
+        const phaseTasks = state.tasks.filter(task => task.phase === phase.id);
+        const done = phaseTasks.filter(task => task.status === "done").length;
+        return `
+          <button class="phase ${phase.id === currentPhase ? "active" : ""}" data-phase="${phase.id}">
+            ${phase.name}
+            <span>${phase.range} · ${done}/${phaseTasks.length} validées</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSummary() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(task => task.status === "done").length;
+      const urgent = state.tasks.filter(task => task.priority === "urgent" && task.status !== "done").length;
+      const comments = state.tasks.reduce((count, task) => count + task.comments.length, 0);
+      summaryEl.innerHTML = `
+        <div class="metric"><b>${total}</b><span>tâches</span></div>
+        <div class="metric"><b>${done}</b><span>validées</span></div>
+        <div class="metric"><b>${urgent}</b><span>urgentes ouvertes</span></div>
+        <div class="metric"><b>${comments}</b><span>commentaires</span></div>
+      `;
+    }
+
+    function filteredTasks() {
+      const search = document.querySelector("#search").value.trim().toLowerCase();
+      const pole = document.querySelector("#poleFilter").value;
+      const status = document.querySelector("#statusFilter").value;
+      return state.tasks.filter(task => {
+        const matchesPhase = task.phase === currentPhase;
+        const matchesPole = pole === "all" || task.pole === pole;
+        const matchesStatus = status === "all" || task.status === status;
+        const haystack = `${task.title} ${task.pole} ${task.owner} ${task.notes}`.toLowerCase();
+        return matchesPhase && matchesPole && matchesStatus && (!search || haystack.includes(search));
+      });
+    }
+
+    function renderTasks() {
+      const phase = phases.find(item => item.id === currentPhase);
+      phaseTitle.textContent = phase.name;
+      phaseRange.textContent = phase.range;
+
+      const tasks = filteredTasks();
+      if (!tasks.length) {
+        tasksEl.innerHTML = `<div class="empty">Aucune tâche ne correspond aux filtres.</div>`;
+        return;
+      }
+
+      tasksEl.innerHTML = tasks.map(task => `
+        <article class="task">
+          <div class="task-top">
+            <div>
+              <h3>${escapeHtml(task.title)}</h3>
+              <div class="meta">
+                <span class="pill">${escapeHtml(task.pole)}</span>
+                <span class="pill ${task.status}">${statusLabel(task.status)}</span>
+                ${task.priority === "urgent" ? `<span class="pill urgent">Priorité haute</span>` : ""}
+                <span class="pill">${task.owner ? `Référent : ${escapeHtml(task.owner)}` : "Référent à nommer"}</span>
+              </div>
+              ${task.notes ? `<p>${escapeHtml(task.notes)}</p>` : ""}
+            </div>
+            <div class="actions">
+              <button class="ok" data-action="validate" data-id="${task.id}" ${task.status === "done" ? "disabled" : ""}>Valider</button>
+              ${currentRole === "admin" ? `
+                <button class="secondary" data-action="edit" data-id="${task.id}">Modifier</button>
+                <button class="danger" data-action="delete" data-id="${task.id}">Supprimer</button>
+              ` : ""}
+            </div>
+          </div>
+          <div class="comments">
+            ${task.comments.map(comment => `
+              <div class="comment">${escapeHtml(comment.text)}<small>${escapeHtml(comment.author)} · ${comment.date}</small></div>
+            `).join("")}
+            <form class="comment-form" data-id="${task.id}">
+              <input placeholder="Ajouter un commentaire" aria-label="Ajouter un commentaire">
+              <button class="secondary">Commenter</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[char]));
+    }
+
+    function safeAlert(message) {
+      try {
+        alert(message);
+      } catch {
+        console.warn(message);
+      }
+    }
+
+    function safeConfirm(message) {
+      try {
+        return confirm(message);
+      } catch {
+        return true;
+      }
+    }
+
+    function openTaskModal(task = null) {
+      document.querySelector("#modalTitle").textContent = task ? "Modifier la tâche" : "Nouvelle tâche";
+      document.querySelector("#taskId").value = task?.id || "";
+      document.querySelector("#taskTitle").value = task?.title || "";
+      document.querySelector("#taskPhase").value = task?.phase || currentPhase;
+      document.querySelector("#taskPole").value = task?.pole || "Bureau";
+      document.querySelector("#taskOwner").value = task?.owner || "";
+      document.querySelector("#taskStatus").value = task?.status || "todo";
+      document.querySelector("#taskPriority").value = task?.priority || "normal";
+      document.querySelector("#taskNotes").value = task?.notes || "";
+      modal.classList.add("open");
+      document.querySelector("#taskTitle").focus();
+    }
+
+    function closeTaskModal() {
+      modal.classList.remove("open");
+      form.reset();
+    }
+
+    document.querySelector("#adminBtn").addEventListener("click", () => {
+      const code = document.querySelector("#adminCode").value.trim();
+      if (code === ADMIN_CODE) {
+        currentRole = "admin";
+        render();
+      } else {
+        safeAlert("Code incorrect.");
+      }
+    });
+
+    document.querySelector("#memberBtn").addEventListener("click", () => {
+      currentRole = "member";
+      document.querySelector("#adminCode").value = "";
+      render();
+    });
+
+    phaseNav.addEventListener("click", event => {
+      const button = event.target.closest("[data-phase]");
+      if (!button) return;
+      currentPhase = button.dataset.phase;
+      render();
+    });
+
+    document.querySelector("#search").addEventListener("input", renderTasks);
+    document.querySelector("#poleFilter").addEventListener("change", renderTasks);
+    document.querySelector("#statusFilter").addEventListener("change", renderTasks);
+
+    document.querySelector("#resetBtn").addEventListener("click", () => {
+      if (currentRole !== "admin") return;
+      if (!safeConfirm("Réinitialiser les données locales avec le planning de départ ?")) return;
+      state = { tasks: seedTasks };
+      saveState();
+      currentPhase = phases[0].id;
+      render();
+    });
+
+    addTaskBtn.addEventListener("click", () => openTaskModal());
+    document.querySelector("#cancelTaskBtn").addEventListener("click", closeTaskModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeTaskModal();
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (currentRole !== "admin") return;
+      const id = document.querySelector("#taskId").value;
+      const payload = {
+        phase: document.querySelector("#taskPhase").value,
+        pole: document.querySelector("#taskPole").value,
+        title: document.querySelector("#taskTitle").value.trim(),
+        owner: document.querySelector("#taskOwner").value.trim(),
+        status: document.querySelector("#taskStatus").value,
+        priority: document.querySelector("#taskPriority").value,
+        notes: document.querySelector("#taskNotes").value.trim()
+      };
+      if (id) {
+        const task = state.tasks.find(item => item.id === id);
+        Object.assign(task, payload);
+      } else {
+        state.tasks.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : `task-${Date.now()}`,
+          comments: [],
+          ...payload
+        });
+      }
+      saveState();
+      currentPhase = payload.phase;
+      closeTaskModal();
+      render();
+    });
+
+    tasksEl.addEventListener("click", event => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const task = state.tasks.find(item => item.id === button.dataset.id);
+      if (!task) return;
+
+      if (button.dataset.action === "validate") {
+        task.status = "done";
+        saveState();
+        render();
+      }
+
+      if (button.dataset.action === "edit" && currentRole === "admin") {
+        openTaskModal(task);
+      }
+
+      if (button.dataset.action === "delete" && currentRole === "admin") {
+        if (!safeConfirm("Supprimer cette tâche ?")) return;
+        state.tasks = state.tasks.filter(item => item.id !== task.id);
+        saveState();
+        render();
+      }
+    });
+
+    tasksEl.addEventListener("submit", event => {
+      const formEl = event.target.closest(".comment-form");
+      if (!formEl) return;
+      event.preventDefault();
+      const input = formEl.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+      const task = state.tasks.find(item => item.id === formEl.dataset.id);
+      task.comments.push({
+        text,
+        author: currentRole === "admin" ? "Admin" : "Membre",
+        date: new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })
+      });
+      input.value = "";
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
